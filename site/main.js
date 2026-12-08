@@ -28,16 +28,18 @@ function calendar(el) {
     const view = root.clientHeight;
     // The story ends with the footer at the bottom of the window; on phones, with the calendar resting on the sheet.
     const footer = $('footer').offsetHeight;
-    const tall = narrow.matches ? Math.min(full, Math.max(160, view - line - 96)) : Math.max(preview.offsetHeight, Math.min(full, view - line - footer - 106));
+    const tall = narrow.matches ? Math.min(full, Math.max(160, view - line - 96)) : Math.max(preview.offsetHeight, Math.min(full, view - line - footer - 64));
     const shift = Math.max(0, full - tall);
     // Where the marker is at the start of each chapter, and at the very end
     const last = blocks.at(-1), knots = [...blocks.map(from), from(last) + Math.min(64, last.offsetHeight * .6)];
-    knots[0] = 0;
-    const ratio = shift / knots.at(-1), beat = narrow.matches ? clamp(view * .17, 110, 160) : clamp(view * .21, 150, 240);
+    // It starts level with the first logo, so its line meets the side of the block and not the corner
+    const logo = $('.tile', blocks[0]);
+    knots[0] += logo.getBoundingClientRect().top - blocks[0].getBoundingClientRect().top + logo.offsetHeight / 2;
+    const ratio = shift / (knots.at(-1) - knots[0]), beat = narrow.matches ? clamp(view * .17, 110, 160) : clamp(view * .21, 150, 240);
     const starts = [0];
     blocks.forEach((_, i) => starts.push(starts[i] + Math.max(beat, (knots[i + 1] - knots[i]) * ratio)));
     cal.style.height = `${tall}px`;
-    el.style.marginBottom = `${Math.max(narrow.matches ? 56 : 106, view - line - tall - footer)}px`;
+    el.style.marginBottom = `${Math.max(narrow.matches ? 40 : 64, view - line - tall - footer)}px`;
     el.style.height = `${tall + starts.at(-1)}px`;
     g = { begin: el.getBoundingClientRect().top + scrollY - line, knots, starts, ratio, names: names.map((n) => from(n) + n.offsetHeight / 2), ticks: ticks.map((t) => ({ top: from(t.closest('.row') || t), name: t.dataset.tick })) };
     update();
@@ -48,7 +50,7 @@ function calendar(el) {
     const end = g.starts.at(-1), s = clamp(scrollY - g.begin, 0, end);
     const i = Math.min(blocks.length - 1, g.starts.findLastIndex((n) => n <= s + .5));
     const at = g.knots[i] + (g.knots[i + 1] - g.knots[i]) * clamp((s - g.starts[i]) / (g.starts[i + 1] - g.starts[i]), 0, 1);
-    cal.style.transform = `translateY(${-crisp(at * g.ratio)}px)`;
+    cal.style.transform = `translateY(${-crisp((at - g.knots[0]) * g.ratio)}px)`;
     marker.style.transform = `translateY(${crisp(at)}px)`;
     const name = g.ticks.findLast((t) => t.top <= at + 1)?.name ?? g.ticks[0].name;
     if (pill.textContent !== name) pill.textContent = name;
@@ -156,13 +158,19 @@ function setMode(mode) {
     // The other calendar starts from its top
     if (calendars.length) scrollTo({ top: 0, behavior: 'instant' });
     calendars.forEach((c) => c.close());
+    roll();
     measure();
   };
   if (!document.startViewTransition || calm.matches) return apply();
   const mine = ++turn;
-  root.classList.remove('dusk', 'dawn');
-  root.classList.add(mode === 'night' ? 'dusk' : 'dawn');
-  document.startViewTransition(apply).finished.finally(() => { if (mine === turn) root.classList.remove('dusk', 'dawn'); });
+  // Percentages, because pixel clip paths can land in the wrong place on scaled displays
+  const box = flip.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2, w = innerWidth, h = innerHeight;
+  const reach = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) * 1.1 / (Math.hypot(w, h) / Math.SQRT2);
+  root.style.setProperty('--x', `${x / w * 100}%`);
+  root.style.setProperty('--y', `${y / h * 100}%`);
+  root.style.setProperty('--r', `${reach * 100}%`);
+  root.classList.add('turning');
+  document.startViewTransition(apply).finished.finally(() => { if (mine === turn) root.classList.remove('turning'); });
 }
 flip.addEventListener('click', () => setMode(isNight() ? 'day' : 'night'));
 addEventListener('pageshow', (e) => { if (e.persisted) { try { root.dataset.mode = sessionStorage.mode || 'day'; } catch {} sync(); measure(); } });
@@ -185,19 +193,49 @@ $$('.pause').forEach((b) => {
 });
 
 // Small live facts
-const clock = $('#clock'), days = $('#days');
+const clock = $('#clock');
 if (clock) {
   const time = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Vancouver', hour: 'numeric', minute: '2-digit' });
   const tick = () => { clock.textContent = `Vancouver, where it’s ${time.format(new Date())}`; setTimeout(tick, 60100 - (Date.now() % 60000)); };
   tick();
-  days.textContent = Math.floor((Date.now() - new Date(days.dataset.since)) / 864e5).toLocaleString('en-US');
 }
 
-// The book being read fills up the first time it is seen, and the shelf opens on it
-const cover = $('.cover');
-if (cover) {
-  const shelf = $('.shelf');
-  shelf.scrollLeft = cover.offsetLeft + cover.parentElement.offsetLeft + cover.offsetWidth / 2 - shelf.clientWidth / 2;
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { cover.classList.add('is-seen'); o.disconnect(); } }, { threshold: .6 }).observe(cover);
+// Time spent on each side of the day rolls up like an odometer, once per visit
+function roll() {
+  const el = $$('.age').find((n) => n.offsetParent);
+  if (!el || el.dataset.rolled) return;
+  el.dataset.rolled = 1;
+  const [y, m, d] = el.dataset.since.split('-').map(Number), now = new Date(), key = `rolled${y}`;
+  const months = (now.getFullYear() - y) * 12 + now.getMonth() + 1 - m - (now.getDate() < d);
+  const age = [[Math.floor(months / 12), 'year'], [months % 12, 'month'], [Math.floor((now - new Date(y, m - 1 + months, d)) / 864e5), 'day']];
+  el.lastElementChild.innerHTML = age.map(([n, unit]) => `<b>${n}</b> ${unit}${n === 1 ? '' : 's'}`).join(', ');
+  let seen = calm.matches;
+  try { seen = seen || sessionStorage[key]; sessionStorage[key] = 1; } catch {}
+  if (seen) return;
+  $$('b', el).forEach((b, i) => {
+    const n = age[i][0], strip = document.createElement('i');
+    b.style.width = `${String(n).length}ch`;
+    strip.className = 'from';
+    strip.style.cssText = `--n:${n};transition-delay:${i * .18 + .25}s`;
+    strip.innerHTML = Array.from({ length: n + 1 }, (_, k) => k).join('<br>');
+    b.replaceChildren(strip);
+    const done = () => { b.textContent = n; };
+    strip.addEventListener('transitionend', done);
+    setTimeout(done, 3000);
+    requestAnimationFrame(() => requestAnimationFrame(() => strip.classList.remove('from')));
+  });
 }
+roll();
+
+// The address is written out for people; give it a working link without printing it for scrapers
+$$('.mail').forEach((m) => {
+  const a = document.createElement('a');
+  a.textContent = m.textContent;
+  a.href = 'mail' + 'to:' + m.textContent.replace(' at ', '@');
+  m.replaceChildren(a);
+});
+
+// The shelf opens on the book being read
+const open = $('.now'), shelf = $('.shelf');
+if (open) shelf.scrollLeft += open.getBoundingClientRect().left + open.offsetWidth / 2 - shelf.getBoundingClientRect().left - shelf.clientWidth / 2;
 })();

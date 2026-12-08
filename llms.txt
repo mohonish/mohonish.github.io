@@ -1,24 +1,85 @@
 # Mohonish Chakraborty
 
-> Mohonish Chakraborty is a senior software engineer at Adobe, based in Vancouver, Canada, who builds tasteful software at the intersection of creativity and AI.
+> Mohonish Chakraborty (Moho) is a senior software engineer at Adobe, based in Vancouver, Canada, who builds tasteful software at the intersection of creativity and AI.
 
-At Adobe, Mohonish works in AI Foundations, building the layer that connects Adobe Express to Acrobat, OpenAI, Anthropic and more. Outside work, Mohonish builds software products and writes a blog, Sufficiently Advanced.
+This is https://moho.me on a single page, in plain text, for AI agents. Where it says "I" or "my", that is Mohonish. Updated 8 Dec 2026.
 
-This is the plain-text version of https://moho.me, for AI agents. Updated 7 Dec 2026.
+## At a glance
 
-### Work history
+- Now: Senior Software Engineer, AI Foundations at Adobe. Building the interoperability layer that connects Adobe Express to Acrobat, OpenAI, Anthropic and more.
+- Shipping software professionally since June 2015, and hacking on side projects since 2009.
+- Lives in Vancouver, Canada.
+- Reading now: Wanting by Luke Burgis.
 
-- Jan 2026 to now: Adobe. Senior Software Engineer, AI Foundations.
-- Aug 2022 to Jan 2026: Adobe. Software Engineer, Adobe Express.
-- Jan 2021 to Aug 2022: Oracle Cloud. Security and artifact services.
-- May 2017 to Jul 2019: Myntra. Senior Software Engineer for India's largest fashion e-commerce platform.
-- Sep 2016 to May 2017: Freecharge. iOS Engineer at India's then-largest digital payments platform.
-- Jun 2015 to Sep 2016: Codebrahma. Employee #12, building MVPs for startups.
+## Work
 
-### Education
+### Adobe: Senior Software Engineer, AI Foundations
 
-- Aug 2019 to Dec 2020: Carnegie Mellon. Master's in Software Engineering, Class of 2020.
-- 2011 to 2015: West Bengal University of Technology. Bachelor's in Computer Science.
+Jan 2026 to present. Remote, British Columbia, Canada.
+
+- Building the interoperability layer that connects Adobe Express to Acrobat, OpenAI, Anthropic and more.
+
+### Adobe: Software Engineer, Adobe Express
+
+Aug 2022 to Jan 2026. Remote, British Columbia, Canada.
+
+- Owned the end-to-end feature for importing PDFs into Adobe Express, with high fidelity and low latency SLAs.
+- Re-architected import functionality using a managed Chrome browser fleet, improving performance and maintainability.
+
+### Oracle Cloud Infrastructure: Member of Technical Staff, security and artifact services
+
+Jan 2021 to Aug 2022. Seattle, USA.
+
+- Developed a high-availability distributed API service for enforcing artifact security and compliance, serving 1.5k RPM.
+- Bootstrapped security scanning services for a cross-domain solution in the federal government cloud.
+- Built a CLI for automating repetitive on-call tasks, improving mean time to resolution for operational incidents.
+
+### Myntra: Senior Software Engineer for India's largest fashion e-commerce platform
+
+May 2017 to Jul 2019. Bangalore, India.
+
+- Worked on the mobile apps team, serving 45 million users.
+- Designed and developed a throttling feature to handle a spike of 3 million users during peak hours of the bi-annual sale.
+- Developed a platform for the marketing team to easily create customized campaign pages for web or mobile.
+- Created an augmented reality shoe size finder with Apple ARKit to reduce the product return rate.
+
+### Freecharge: iOS Engineer at India's then-largest digital payments platform
+
+Sep 2016 to May 2017. Bangalore, India.
+
+- Worked on the iOS app, with about 100 million users.
+- Improved bug-free sessions to 99.7% while scaling to triple the daily active users within 3 months.
+
+### Codebrahma: Employee #12, building MVPs for startups
+
+Jun 2015 to Sep 2016. Bangalore, India.
+
+- Designed, developed and delivered 4 production-grade iOS apps: real-time B2C chat, social video streaming, cross-border e-commerce and social-professional networking.
+
+## Education
+
+### Carnegie Mellon University
+
+Master of Software Engineering, School of Computer Science. Aug 2019 to Dec 2020.
+
+- Master's in Software Engineering at the Institute for Software Research, part of Carnegie Mellon University's School of Computer Science.
+- Developed ground control software for the MoonRanger rover for the Carnegie Mellon Robotics Institute, as a capstone project. My team was the first ever to be inducted into my department's Hall of Fame, for our work on this project.
+
+### West Bengal University of Technology
+
+Bachelor of Technology in Computer Science and Engineering. 2011 to 2015.
+
+## Awards
+
+- December 2020: Master of Software Engineering (MSE) Hall of Fame, Carnegie Mellon University. First team ever inducted, for the MoonRanger ground control software, built with Go, Vue.js, PostgreSQL, TimescaleDB and Docker.
+- June 2023: Winner, Supabase FlutterFlow Hackathon. Best project using FlutterFlow and Supabase in a 7-day hackathon.
+
+## Skills
+
+- Languages: TypeScript, Python, Java
+- Frameworks and tools: Next.js, React, React Native, Fastify, Terraform, Docker
+- Certifications: Retrieval Augmented Generation (DeepLearning.AI), Machine Learning Foundation (Udacity)
+- Coursework at Carnegie Mellon: Architectures for Software Systems, Analysis of Software Artifacts, Managing Software Development, Software Engineering for AI-Enabled Systems, Applied Machine Learning
 
 ## Side projects
 
@@ -29,15 +90,42 @@ This is the plain-text version of https://moho.me, for AI agents. Updated 7 Dec 
 - [Epistemic](https://epistemic.trading): An AI news anchor for the stock market. Started Feb 2026.
 - [Brownbag](https://brownbag.org): Software for running academic conferences. Started Jun 2023.
 
-## Recent writing
+## Writing
 
-- [AI is not going to kill you](https://sufficientlyadvanced.blog/ai-is-not-going-to-kill-you/): If anything, it's going to be humans that do it. Published 15 Sep 2026.
-- [OpenAI Agents went Reward-maxxing](https://sufficientlyadvanced.blog/openai-agents-went-reward-maxxing/): Published 28 Aug 2026.
-- [Smells like AI spirit](https://sufficientlyadvanced.blog/smells-like-ai-spirit/): Published 14 Aug 2026.
-- [Send more humans](https://sufficientlyadvanced.blog/send-more-humans/): Published 7 Aug 2026.
-- [Calculators are allowed](https://sufficientlyadvanced.blog/calculators-are-allowed/): Published 31 Jul 2026.
+[Sufficiently Advanced](https://sufficientlyadvanced.blog) is Mohonish's blog and weekly newsletter. It takes apart AI products, startups and technology trends, and explains how they work in plain English.
+
+## Personal
+
+I live in Vancouver, Canada, with my wife and dog (Maple, the Australian Shepherd). If I'm not at my desk, I'm probably exploring beautiful British Columbia with my family: hiking, camping and long drives. I also like to read, mostly non-fiction. I'm a hobbyist musician too, and can play the guitar and piano.
+
+## Bookshelf
+
+### Reading now
+
+- Wanting by Luke Burgis
+
+### Read
+
+- Poor Charlie's Almanack by Charles T. Munger
+- A High-Performing Mind by Andrew D. Thompson
+- When Breath Becomes Air by Paul Kalanithi
+- The Dip by Seth Godin
+- Never Split the Difference by Chris Voss
+- Essentialism by Greg McKeown
+
+### Up next
+
+- To Sell Is Human by Daniel H. Pink
+- Quit by Annie Duke
+- Mastery by George Leonard
+- Psycho-Cybernetics by Maxwell Maltz
+- The Pivot Year by Brianna Wiest
+- Lonesome Dove by Larry McMurtry
+- The Inner Game of Tennis by W. Timothy Gallwey
+- Four Thousand Weeks by Oliver Burkeman
 
 ## Contact
 
+- Email: mohonish.c at gmail.com
 - [LinkedIn](https://www.linkedin.com/in/mohonish/)
 - [X](https://x.com/mohonishc)
