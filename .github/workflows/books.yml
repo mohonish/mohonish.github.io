@@ -1,0 +1,29 @@
+# Rebuilds the site when books.txt changes, so the bookshelf can be edited on github.com or a phone.
+name: Update bookshelf
+on:
+  push:
+    branches: [master]
+    paths: [books.txt]
+permissions:
+  contents: write
+  pages: write
+concurrency: books
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Vancouver
+    steps:
+      - uses: actions/checkout@v4
+      - run: node site/build.mjs
+      - name: Commit the new pages
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update bookshelf"
+          git push
+      # A commit made by a workflow doesn't republish the site by itself
+      - name: Publish
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
