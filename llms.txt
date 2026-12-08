@@ -1,0 +1,43 @@
+# Mohonish Chakraborty
+
+> Mohonish Chakraborty is a senior software engineer at Adobe, based in Vancouver, Canada, who builds tasteful software at the intersection of creativity and AI.
+
+At Adobe, Mohonish works in AI Foundations, building the layer that connects Adobe Express to Acrobat, OpenAI, Anthropic and more. Outside work, Mohonish builds software products and writes a blog, Sufficiently Advanced.
+
+This is the plain-text version of https://moho.me, for AI agents. Updated 7 Dec 2026.
+
+### Work history
+
+- Jan 2026 to now: Adobe. Senior Software Engineer, AI Foundations.
+- Aug 2022 to Jan 2026: Adobe. Software Engineer, Adobe Express.
+- Jan 2021 to Aug 2022: Oracle Cloud. Security and artifact services.
+- May 2017 to Jul 2019: Myntra. Senior Software Engineer for India's largest fashion e-commerce platform.
+- Sep 2016 to May 2017: Freecharge. iOS Engineer at India's then-largest digital payments platform.
+- Jun 2015 to Sep 2016: Codebrahma. Employee #12, building MVPs for startups.
+
+### Education
+
+- Aug 2019 to Dec 2020: Carnegie Mellon. Master's in Software Engineering, Class of 2020.
+- 2011 to 2015: West Bengal University of Technology. Bachelor's in Computer Science.
+
+## Side projects
+
+- [Underline](https://underline.sh): Open your product and point at anything to see how it works, how it's doing and what changed. Started Sep 2026.
+- [Sufficiently Advanced](https://sufficientlyadvanced.blog): Essays on how technology works. Started Jul 2026.
+- [Everdraft](https://everdraft.co): An AI writing studio that turns your thoughts and conversations into posts that sound like you. Started Jul 2026.
+- [SonarLight](https://sonarlight.com): Direct an AI voice like you'd direct an actor. Started Jun 2026.
+- [Epistemic](https://epistemic.trading): An AI news anchor for the stock market. Started Feb 2026.
+- [Brownbag](https://brownbag.org): Software for running academic conferences. Started Jun 2023.
+
+## Recent writing
+
+- [AI is not going to kill you](https://sufficientlyadvanced.blog/ai-is-not-going-to-kill-you/): If anything, it's going to be humans that do it. Published 15 Sep 2026.
+- [OpenAI Agents went Reward-maxxing](https://sufficientlyadvanced.blog/openai-agents-went-reward-maxxing/): Published 28 Aug 2026.
+- [Smells like AI spirit](https://sufficientlyadvanced.blog/smells-like-ai-spirit/): Published 14 Aug 2026.
+- [Send more humans](https://sufficientlyadvanced.blog/send-more-humans/): Published 7 Aug 2026.
+- [Calculators are allowed](https://sufficientlyadvanced.blog/calculators-are-allowed/): Published 31 Jul 2026.
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/mohonish/)
+- [X](https://x.com/mohonishc)
